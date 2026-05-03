@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NetGuard — Threat Identification in Computer Networks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+  <!-- ===== LOADER ===== -->
+  <div id="loader">
+    <div class="loader-logo">NET<span style="color:var(--accent-green)">GUARD</span></div>
+    <div class="loader-bar"></div>
+    <div class="loader-text">INITIALIZING THREAT DATABASE...</div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <a href="#home" class="nav-logo">NET<span>GUARD</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#threats">Threats</a></li>
+      <li><a href="#detection">Detection</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#examples">Examples</a></li>
+      <li><a href="#prevention">Prevention</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="nav-mobile" id="mobileNav">
+    <a href="#home"       onclick="closeMobile()">Home</a>
+    <a href="#threats"    onclick="closeMobile()">Threats</a>
+    <a href="#detection"  onclick="closeMobile()">Detection</a>
+    <a href="#tools"      onclick="closeMobile()">Tools</a>
+    <a href="#examples"   onclick="closeMobile()">Examples</a>
+    <a href="#prevention" onclick="closeMobile()">Prevention</a>
+    <a href="#quiz"       onclick="closeMobile()">Quiz</a>
+    <a href="#about"      onclick="closeMobile()">About</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="home">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        LIVE THREAT MONITORING ACTIVE
+      </div>
+      <h1 class="hero-title">
+        <span class="line1">IDENTIFY &amp; NEUTRALIZE</span>
+        <span class="line2">NETWORK THREATS</span>
+      </h1>
+      <p class="hero-description">
+        A comprehensive guide to understanding, detecting, and defending against
+        cyber threats in modern computer networks. From malware to zero-day
+        exploits — stay ahead of the adversary.
+      </p>
+      <div class="hero-btns">
+        <a href="#threats" class="btn-primary">
+          <i class="fas fa-shield-halved"></i> Explore Threats
+        </a>
+        <a href="#quiz" class="btn-outline">
+          <i class="fas fa-brain"></i> Take the Quiz
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num" id="counter1">0</div>
+          <div class="stat-label">Attacks / Day (Global)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="counter2">0</div>
+          <div class="stat-label">Threat Vectors Covered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="counter3">0</div>
+          <div class="stat-label">Detection Techniques</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="counter4">0</div>
+          <div class="stat-label">Security Tools Listed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TICKER ===== -->
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="ticker">
+      <span><i class="fas fa-circle-exclamation"></i> ALERT: Ransomware campaign targeting healthcare — 2025</span>
+      <span><i class="fas fa-circle-exclamation"></i> DDoS attack peaks at 3.8 Tbps — Cloudflare mitigated</span>
+      <span><i class="fas fa-circle-exclamation"></i> Zero-day exploit in popular VPN software — patch available</span>
+      <span><i class="fas fa-circle-exclamation"></i> State-sponsored phishing targeting government emails</span>
+      <span><i class="fas fa-circle-exclamation"></i> Supply chain attack detected in npm packages</span>
+      <span><i class="fas fa-circle-exclamation"></i> ALERT: Ransomware campaign targeting healthcare — 2025</span>
+      <span><i class="fas fa-circle-exclamation"></i> DDoS attack peaks at 3.8 Tbps — Cloudflare mitigated</span>
+      <span><i class="fas fa-circle-exclamation"></i> Zero-day exploit in popular VPN software — patch available</span>
+      <span><i class="fas fa-circle-exclamation"></i> State-sponsored phishing targeting government emails</span>
+      <span><i class="fas fa-circle-exclamation"></i> Supply chain attack detected in npm packages</span>
+    </div>
+  </div>
+
+  <!-- ===== THREATS ===== -->
+  <section id="threats">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-tag"><i class="fas fa-bug"></i> &nbsp; Threat Landscape</span>
+        <h2 class="section-title">Types of <span class="highlight">Network Threats</span></h2>
+        <p class="section-subtitle">
+          Modern networks face a diverse array of attacks. Understanding each threat vector
+          is the first step in building an effective defense strategy.
+        </p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="grid-3">
+        <!-- Malware -->
+        <div class="threat-card fade-up">
+          <div class="threat-card-header">
+            <div class="card-icon icon-red"><i class="fas fa-virus"></i></div>
+            <span class="threat-severity sev-critical">Critical</span>
+          </div>
+          <div class="threat-card-body">
+            <h3>Malware</h3>
+            <p>Malicious software designed to infiltrate, damage, or gain unauthorized access to systems. Includes viruses, worms, trojans, ransomware, spyware, and adware.</p>
+            <div class="threat-tags">
+              <span class="tag">ransomware</span>
+              <span class="tag">trojan</span>
+              <span class="tag">worm</span>
+              <span class="tag">spyware</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phishing -->
+        <div class="threat-card fade-up">
+          <div class="threat-card-header">
+            <div class="card-icon icon-amber"><i class="fas fa-fish"></i></div>
+            <span class="threat-severity sev-high">High</span>
+          </div>
+          <div class="threat-card-body">
+            <h3>Phishing Attacks</h3>
+            <p>Deceptive attempts to steal sensitive information by impersonating trusted entities through fake emails, websites, or messages. Spear phishing targets specific individuals.</p>
+            <div class="threat-tags">
+              <span class="tag">spear-phishing</span>
+              <span class="tag">smishing</span>
+              <span class="tag">vishing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DDoS -->
+        <div class="threat-card fade-up">
+          <div class="threat-card-header">
+            <div class="card-icon icon-red"><i class="fas fa-network-wired"></i></div>
+            <span class="threat-severity sev-critical">Critical</span>
+          </div>
+          <div class="threat-card-body">
+            <h3>DDoS Attacks</h3>
+            <p>Distributed Denial-of-Service attacks overwhelm servers, networks, or services with traffic from multiple sources, rendering them unavailable to legitimate users.</p>
+            <div class="threat-tags">
+              <span class="tag">volumetric</span>
+              <span class="tag">protocol</span>
+              <span class="tag">application</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MitM -->
+        <div class="threat-card fade-up">
+          <div class="threat-card-header">
+            <div class="card-icon icon-cyan"><i class="fas fa-user-secret"></i></div>
+            <span class="threat-severity sev-high">High</span>
+          </div>
+          <div class="threat-card-body">
+            <h3>Man-in-the-Middle</h3>
+            <p>Attackers secretly intercept and potentially alter communications between two parties who believe they are directly communicating. Commonly seen in unsecured Wi-Fi networks.</p>
+            <div class="threat-tags">
+              <span class="tag">eavesdropping</span>
+              <span class="tag">ARP spoofing</span>
+              <span class="tag">SSL stripping</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SQL Injection -->
+        <div class="threat-card fade-up">
+          <div class="threat-card-header">
+            <div class="card-icon icon-amber"><i class="fas fa-database"></i></div>
+            <span class="threat-severity sev-high">High</span>
+          </div>
+          <div class="threat-card-body">
+            <h3>SQL Injection</h3>
+            <p>Malicious SQL code inserted into input fields to manipulate backend databases, allowing attackers to retrieve, modify, or delete data, and bypass authentication.</p>
+            <div class="threat-tags">
+              <span class="tag">blind SQLi</span>
+              <span class="tag">union-based</span>
+              <span class="tag">error-based</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zero-Day -->
+        <div class="threat-card fade-up">
+          <div class="threat-card-header">
+            <div class="card-icon icon-red"><i class="fas fa-bomb"></i></div>
+            <span class="threat-severity sev-critical">Critical</span>
+          </div>
+          <div class="threat-card-body">
+            <h3>Zero-Day Exploits</h3>
+            <p>Attacks that exploit previously unknown vulnerabilities before developers can create and release patches. Often sold on dark web markets or used by nation-state actors.</p>
+            <div class="threat-tags">
+              <span class="tag">CVE</span>
+              <span class="tag">0day</span>
+              <span class="tag">APT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insider Threats -->
+        <div class="threat-card fade-up">
+          <div class="threat-card-header">
+            <div class="card-icon icon-amber"><i class="fas fa-user-slash"></i></div>
+            <span class="threat-severity sev-medium">Medium</span>
+          </div>
+          <div class="threat-card-body">
+            <h3>Insider Threats</h3>
+            <p>Security risks originating from within the organization — malicious employees, contractors, or compromised accounts that misuse legitimate access to harm the organization.</p>
+            <div class="threat-tags">
+              <span class="tag">data exfiltration</span>
+              <span class="tag">sabotage</span>
+              <span class="tag">privilege abuse</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ransomware -->
+        <div class="threat-card fade-up">
+          <div class="threat-card-header">
+            <div class="card-icon icon-red"><i class="fas fa-lock"></i></div>
+            <span class="threat-severity sev-critical">Critical</span>
+          </div>
+          <div class="threat-card-body">
+            <h3>Ransomware</h3>
+            <p>A form of malware that encrypts victims' data and demands ransom payments for decryption. Modern variants use double-extortion, threatening to publish stolen data.</p>
+            <div class="threat-tags">
+              <span class="tag">encryption</span>
+              <span class="tag">C2 server</span>
+              <span class="tag">cryptocurrency</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DNS Spoofing -->
+        <div class="threat-card fade-up">
+          <div class="threat-card-header">
+            <div class="card-icon icon-cyan"><i class="fas fa-globe"></i></div>
+            <span class="threat-severity sev-medium">Medium</span>
+          </div>
+          <div class="threat-card-body">
+            <h3>DNS Spoofing</h3>
+            <p>Corrupting DNS cache to redirect users from legitimate websites to fraudulent ones without their knowledge, enabling credential theft and malware delivery.</p>
+            <div class="threat-tags">
+              <span class="tag">cache poisoning</span>
+              <span class="tag">hijacking</span>
+              <span class="tag">DNSSEC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DETECTION METHODS ===== -->
+  <section id="detection">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-tag"><i class="fas fa-radar"></i> &nbsp; Detection</span>
+        <h2 class="section-title">Threat <span class="highlight">Detection Methods</span></h2>
+        <p class="section-subtitle">
+          Effective threat detection combines multiple methodologies to identify
+          suspicious activity at every layer of the network stack.
+        </p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:3rem; align-items:start;">
+        <div class="fade-up">
+          <div class="timeline">
+            <div class="timeline-item">
+              <h3>Signature-Based Detection</h3>
+              <p>Compares network traffic and files against a database of known threat signatures. Highly effective against known malware but struggles with new, unknown threats. Requires constant signature updates.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Anomaly-Based Detection</h3>
+              <p>Establishes a baseline of normal behavior and flags deviations. Machine learning models analyze traffic patterns to detect unusual activity that could indicate a breach.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Behavioral Analysis</h3>
+              <p>Monitors system and user behavior over time. Detects lateral movement, privilege escalation, and data exfiltration by comparing current actions against learned behavioral profiles.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Heuristic Analysis</h3>
+              <p>Uses rules and algorithms to identify suspicious characteristics in code or traffic, without relying on known signatures. Particularly useful for detecting polymorphic malware.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Threat Intelligence Feeds</h3>
+              <p>Incorporates real-time data from global threat intelligence networks. Provides context about threat actors, TTPs (tactics, techniques, procedures), and IOCs (indicators of compromise).</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Deep Packet Inspection (DPI)</h3>
+              <p>Examines the data part of packets at the application layer. Identifies malicious payloads, protocol anomalies, and unauthorized application usage hidden within normal-looking traffic.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-up" style="display:flex; flex-direction:column; gap:1.5rem;">
+          <div class="detection-visual">
+            <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); letter-spacing:2px; margin-bottom:1.25rem;">DETECTION ACCURACY BY METHOD</div>
+            <div class="dv-row">
+              <div class="dv-label">Signature</div>
+              <div class="dv-bar-wrap"><div class="dv-bar" style="width:94%"></div></div>
+              <div class="dv-pct">94%</div>
+            </div>
+            <div class="dv-row">
+              <div class="dv-label">Anomaly</div>
+              <div class="dv-bar-wrap"><div class="dv-bar" style="width:82%"></div></div>
+              <div class="dv-pct">82%</div>
+            </div>
+            <div class="dv-row">
+              <div class="dv-label">Behavioral</div>
+              <div class="dv-bar-wrap"><div class="dv-bar" style="width:78%"></div></div>
+              <div class="dv-pct">78%</div>
+            </div>
+            <div class="dv-row">
+              <div class="dv-label">Heuristic</div>
+              <div class="dv-bar-wrap"><div class="dv-bar" style="width:71%"></div></div>
+              <div class="dv-pct">71%</div>
+            </div>
+            <div class="dv-row">
+              <div class="dv-label">Threat Intel</div>
+              <div class="dv-bar-wrap"><div class="dv-bar" style="width:88%"></div></div>
+              <div class="dv-pct">88%</div>
+            </div>
+            <div class="dv-row">
+              <div class="dv-label">DPI</div>
+              <div class="dv-bar-wrap"><div class="dv-bar" style="width:85%"></div></div>
+              <div class="dv-pct">85%</div>
+            </div>
+          </div>
+
+          <!-- Mini info cards -->
+          <div class="card" style="background:var(--bg-card);">
+            <div class="card-icon icon-cyan"><i class="fas fa-robot"></i></div>
+            <h3>AI-Powered Detection</h3>
+            <p>Modern SIEM systems leverage machine learning for real-time anomaly detection, dramatically reducing mean-time-to-detect (MTTD) from days to minutes.</p>
+          </div>
+          <div class="card" style="background:var(--bg-card);">
+            <div class="card-icon icon-green"><i class="fas fa-layer-group"></i></div>
+            <h3>Defense in Depth</h3>
+            <p>No single detection method is foolproof. Layering multiple detection techniques ensures threats missed by one method are caught by another.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOOLS ===== -->
+  <section id="tools">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-tag"><i class="fas fa-wrench"></i> &nbsp; Security Arsenal</span>
+        <h2 class="section-title">Tools for <span class="highlight">Threat Identification</span></h2>
+        <p class="section-subtitle">
+          Security professionals rely on a diverse toolkit to monitor, detect, and respond
+          to threats across the entire network infrastructure.
+        </p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="grid-3 fade-up">
+        <div class="tool-card">
+          <div class="tool-card-top">
+            <div class="tool-icon icon-red"><i class="fas fa-eye"></i></div>
+            <div>
+              <div class="tool-name">Intrusion Detection System</div>
+              <div class="tool-type">IDS · Monitoring</div>
+            </div>
+          </div>
+          <div class="tool-desc">Monitors network traffic for suspicious activity and known threats. Generates alerts when potential intrusions are detected. Operates in passive mode — no blocking.</div>
+          <div class="tool-features">
+            <span class="feature-pill">Snort</span>
+            <span class="feature-pill">Suricata</span>
+            <span class="feature-pill">OSSEC</span>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-top">
+            <div class="tool-icon icon-cyan"><i class="fas fa-shield-halved"></i></div>
+            <div>
+              <div class="tool-name">Intrusion Prevention System</div>
+              <div class="tool-type">IPS · Active Defense</div>
+            </div>
+          </div>
+          <div class="tool-desc">Actively monitors and takes real-time actions to block or prevent intrusions. Sits inline with network traffic to stop malicious packets before they reach targets.</div>
+          <div class="tool-features">
+            <span class="feature-pill">Snort IPS</span>
+            <span class="feature-pill">Fail2ban</span>
+            <span class="feature-pill">Tipping Point</span>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-top">
+            <div class="tool-icon icon-amber"><i class="fas fa-fire-flame-curved"></i></div>
+            <div>
+              <div class="tool-name">Next-Gen Firewall</div>
+              <div class="tool-type">NGFW · Perimeter</div>
+            </div>
+          </div>
+          <div class="tool-desc">Goes beyond port/protocol inspection with application awareness, deep packet inspection, SSL decryption, and integrated threat intelligence for comprehensive perimeter defense.</div>
+          <div class="tool-features">
+            <span class="feature-pill">Palo Alto</span>
+            <span class="feature-pill">Fortinet</span>
+            <span class="feature-pill">pfSense</span>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-top">
+            <div class="tool-icon icon-green"><i class="fas fa-chart-line"></i></div>
+            <div>
+              <div class="tool-name">SIEM Platform</div>
+              <div class="tool-type">SIEM · Correlation</div>
+            </div>
+          </div>
+          <div class="tool-desc">Security Information and Event Management collects, correlates, and analyzes log data from across the infrastructure to detect complex, multi-stage attacks.</div>
+          <div class="tool-features">
+            <span class="feature-pill">Splunk</span>
+            <span class="feature-pill">IBM QRadar</span>
+            <span class="feature-pill">Elastic SIEM</span>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-top">
+            <div class="tool-icon icon-cyan"><i class="fas fa-search"></i></div>
+            <div>
+              <div class="tool-name">Network Scanners</div>
+              <div class="tool-type">Recon · Vulnerability</div>
+            </div>
+          </div>
+          <div class="tool-desc">Proactively discover open ports, running services, and vulnerabilities across all networked devices before attackers do. Essential for attack surface management.</div>
+          <div class="tool-features">
+            <span class="feature-pill">Nmap</span>
+            <span class="feature-pill">Nessus</span>
+            <span class="feature-pill">OpenVAS</span>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-top">
+            <div class="tool-icon icon-red"><i class="fas fa-microscope"></i></div>
+            <div>
+              <div class="tool-name">Packet Analyzers</div>
+              <div class="tool-type">Forensics · Analysis</div>
+            </div>
+          </div>
+          <div class="tool-desc">Capture and dissect network packets to understand exactly what data is traversing the network. Crucial for incident response and forensic investigation.</div>
+          <div class="tool-features">
+            <span class="feature-pill">Wireshark</span>
+            <span class="feature-pill">tcpdump</span>
+            <span class="feature-pill">Zeek</span>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-top">
+            <div class="tool-icon icon-amber"><i class="fas fa-flask"></i></div>
+            <div>
+              <div class="tool-name">Sandboxing</div>
+              <div class="tool-type">Analysis · Isolation</div>
+            </div>
+          </div>
+          <div class="tool-desc">Execute suspicious files or URLs in isolated, instrumented environments to observe behavior without risk. Identify malware families and extract indicators of compromise.</div>
+          <div class="tool-features">
+            <span class="feature-pill">Cuckoo</span>
+            <span class="feature-pill">ANY.RUN</span>
+            <span class="feature-pill">Joe Sandbox</span>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-top">
+            <div class="tool-icon icon-green"><i class="fas fa-terminal"></i></div>
+            <div>
+              <div class="tool-name">Pen Testing Frameworks</div>
+              <div class="tool-type">Offensive · Red Team</div>
+            </div>
+          </div>
+          <div class="tool-desc">Simulate attacker techniques to proactively identify weaknesses before malicious actors do. Validate security controls and uncover hidden vulnerabilities.</div>
+          <div class="tool-features">
+            <span class="feature-pill">Metasploit</span>
+            <span class="feature-pill">Burp Suite</span>
+            <span class="feature-pill">Kali Linux</span>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-top">
+            <div class="tool-icon icon-cyan"><i class="fas fa-cloud-shield-check" style="font-size:1rem"></i></div>
+            <div>
+              <div class="tool-name">EDR Solutions</div>
+              <div class="tool-type">Endpoint · Response</div>
+            </div>
+          </div>
+          <div class="tool-desc">Endpoint Detection and Response continuously monitors endpoint activity, records telemetry, detects threats, and enables rapid containment and investigation.</div>
+          <div class="tool-features">
+            <span class="feature-pill">CrowdStrike</span>
+            <span class="feature-pill">SentinelOne</span>
+            <span class="feature-pill">Carbon Black</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REAL-WORLD EXAMPLES ===== -->
+  <section id="examples">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-tag"><i class="fas fa-history"></i> &nbsp; Case Studies</span>
+        <h2 class="section-title">Real-World <span class="highlight">Attack Examples</span></h2>
+        <p class="section-subtitle">
+          Studying historical breaches reveals attack patterns, defensive failures,
+          and lessons that shape modern cybersecurity practices.
+        </p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="fade-up">
+        <div class="example-card">
+          <div class="example-meta">
+            <span class="example-year">MAY 2017</span>
+            <span class="example-type sev-critical">Ransomware</span>
+          </div>
+          <h3>WannaCry Global Ransomware Attack</h3>
+          <p>Exploited the EternalBlue SMB vulnerability (leaked from the NSA) to spread autonomously across networks without user interaction. Infected over 200,000 systems across 150 countries within 24 hours, crippling hospitals, banks, and telecoms.</p>
+          <div class="example-impact">
+            <strong>Impact:</strong> ~$4 billion in damages | UK's NHS severely disrupted | Stopped by a "kill switch" domain registration | Linked to North Korea's Lazarus Group
+          </div>
+        </div>
+
+        <div class="example-card cyan">
+          <div class="example-meta">
+            <span class="example-year">DEC 2020</span>
+            <span class="example-type sev-medium">Supply Chain</span>
+          </div>
+          <h3>SolarWinds Orion Supply Chain Attack</h3>
+          <p>Nation-state attackers (APT29/Cozy Bear) compromised SolarWinds' build pipeline, injecting malicious code (SUNBURST) into legitimate software updates. The trojanized update was distributed to ~18,000 organizations including US government agencies.</p>
+          <div class="example-impact">
+            <strong>Impact:</strong> 9 US federal agencies breached | Months of undetected access | Considered one of the most sophisticated attacks in history | Led to major supply chain security reforms
+          </div>
+        </div>
+
+        <div class="example-card amber">
+          <div class="example-meta">
+            <span class="example-year">MAY 2021</span>
+            <span class="example-type sev-critical">Ransomware</span>
+          </div>
+          <h3>Colonial Pipeline Ransomware (DarkSide)</h3>
+          <p>DarkSide ransomware encrypted Colonial Pipeline's IT systems, forcing the company to shut down its OT pipeline operations as a precaution. The pipeline supplies 45% of the US East Coast's fuel, causing panic buying and fuel shortages.</p>
+          <div class="example-impact">
+            <strong>Impact:</strong> $4.4M ransom paid (partially recovered) | 6-day shutdown | Fuel shortage in 17 states | US declared state of emergency | Entry point: compromised VPN password
+          </div>
+        </div>
+
+        <div class="example-card green">
+          <div class="example-meta">
+            <span class="example-year">OCT 2016</span>
+            <span class="example-type sev-critical">DDoS / Botnet</span>
+          </div>
+          <h3>Mirai Botnet DDoS Attack on Dyn DNS</h3>
+          <p>The Mirai botnet — comprising hundreds of thousands of compromised IoT devices (cameras, routers) — launched a massive DDoS attack against Dyn, a major DNS provider. This took down major websites including Twitter, Reddit, Netflix, and GitHub for hours.</p>
+          <div class="example-impact">
+            <strong>Impact:</strong> ~1.2 Tbps peak traffic | Major internet disruption on US East Coast | Exposed IoT security vulnerabilities | Led to new IoT security regulations
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PREVENTION ===== -->
+  <section id="prevention">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-tag"><i class="fas fa-shield"></i> &nbsp; Defense Strategies</span>
+        <h2 class="section-title">Prevention <span class="highlight">Techniques</span></h2>
+        <p class="section-subtitle">
+          Proactive defense is far more effective than reactive response.
+          Implement these techniques to build a resilient security posture.
+        </p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="grid-2 fade-up">
+        <div class="prevention-card">
+          <div class="prev-num">01</div>
+          <div class="prev-content">
+            <h3>Zero Trust Architecture</h3>
+            <p>Never trust, always verify. Eliminate implicit trust and continuously validate every user, device, and connection — even within the network perimeter. Enforce least-privilege access for all resources.</p>
+          </div>
+        </div>
+
+        <div class="prevention-card">
+          <div class="prev-num">02</div>
+          <div class="prev-content">
+            <h3>Multi-Factor Authentication (MFA)</h3>
+            <p>Require two or more verification factors before granting access. MFA blocks over 99.9% of account compromise attacks. Prefer authenticator apps or hardware tokens over SMS-based MFA.</p>
+          </div>
+        </div>
+
+        <div class="prevention-card">
+          <div class="prev-num">03</div>
+          <div class="prev-content">
+            <h3>Regular Patch Management</h3>
+            <p>Maintain a systematic process for applying security patches to all systems, software, and firmware promptly. Most breaches exploit known vulnerabilities for which patches already exist.</p>
+          </div>
+        </div>
+
+        <div class="prevention-card">
+          <div class="prev-num">04</div>
+          <div class="prev-content">
+            <h3>Network Segmentation</h3>
+            <p>Divide the network into isolated segments to contain breaches and limit lateral movement. Implement VLANs, micro-segmentation, and strict inter-segment access controls to reduce blast radius.</p>
+          </div>
+        </div>
+
+        <div class="prevention-card">
+          <div class="prev-num">05</div>
+          <div class="prev-content">
+            <h3>Employee Security Training</h3>
+            <p>The human element remains the weakest link. Regular phishing simulations, security awareness training, and clear incident reporting procedures dramatically reduce social engineering success rates.</p>
+          </div>
+        </div>
+
+        <div class="prevention-card">
+          <div class="prev-num">06</div>
+          <div class="prev-content">
+            <h3>Encryption at All Levels</h3>
+            <p>Encrypt data in transit (TLS 1.3+), at rest (AES-256), and in use where possible. Implement certificate pinning, enforce HSTS, and regularly audit cryptographic implementations for weaknesses.</p>
+          </div>
+        </div>
+
+        <div class="prevention-card">
+          <div class="prev-num">07</div>
+          <div class="prev-content">
+            <h3>Backup &amp; Disaster Recovery</h3>
+            <p>Follow the 3-2-1 rule: 3 copies of data, on 2 different media types, with 1 offsite copy. Test restoration procedures regularly. Immutable backups are critical for ransomware resilience.</p>
+          </div>
+        </div>
+
+        <div class="prevention-card">
+          <div class="prev-num">08</div>
+          <div class="prev-content">
+            <h3>Incident Response Planning</h3>
+            <p>Develop, document, and regularly test an Incident Response Plan (IRP). Define clear roles, communication channels, and containment procedures so teams can respond swiftly when breaches occur.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz">
+    <div class="container">
+      <div class="fade-up" style="text-align:center; margin-bottom:3rem;">
+        <span class="section-tag"><i class="fas fa-brain"></i> &nbsp; Test Your Knowledge</span>
+        <h2 class="section-title">Cybersecurity <span class="highlight">Challenge Quiz</span></h2>
+        <p class="section-subtitle" style="margin:0 auto;">
+          Put your threat identification knowledge to the test. 10 questions covering
+          attack types, tools, and defense strategies.
+        </p>
+      </div>
+
+      <div class="quiz-wrapper fade-up">
+        <!-- Quiz progress -->
+        <div class="quiz-progress-wrap" id="quizProgress">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="progressFill" style="width:10%"></div>
+          </div>
+          <div class="quiz-progress-text" id="progressText">1 / 10</div>
+        </div>
+
+        <!-- Question display -->
+        <div id="quizGame">
+          <div class="quiz-question" id="questionText"></div>
+          <div class="quiz-options" id="optionsContainer"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="quiz-actions">
+            <div class="quiz-score-inline">Score: <span id="liveScore">0</span> / <span id="liveTotal">10</span></div>
+            <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none;">
+              Next Question <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Result screen -->
+        <div class="quiz-result" id="quizResult">
+          <div class="result-score-ring">
+            <div class="result-score-num" id="finalScore">0</div>
+            <div class="result-score-total" id="finalTotal">/ 10</div>
+          </div>
+          <div class="result-label" id="resultLabel">—</div>
+          <p class="result-desc" id="resultDesc">—</p>
+          <button class="btn-primary" onclick="resetQuiz()">
+            <i class="fas fa-rotate"></i> Retake Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT / CONTACT ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-tag"><i class="fas fa-envelope"></i> &nbsp; Connect</span>
+        <h2 class="section-title">About &amp; <span class="highlight">Contact</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="about-grid fade-up">
+        <div class="about-info">
+          <h3>About NetGuard</h3>
+          <p>NetGuard is an educational cybersecurity resource dedicated to helping network administrators, security professionals, students, and organizations understand and combat the evolving threat landscape.</p>
+          <p>Our mission is to make advanced threat identification knowledge accessible to everyone — from beginners learning the fundamentals to seasoned professionals staying current with emerging attack vectors.</p>
+          <p>All content is regularly reviewed and updated to reflect the latest threat intelligence, industry best practices, and regulatory requirements.</p>
+
+          <ul class="info-list">
+            <li><i class="fas fa-envelope"></i> contact@netguard-security.edu</li>
+            <li><i class="fas fa-shield-halved"></i> Cybersecurity Education Resource</li>
+            <li><i class="fas fa-globe"></i> Available Worldwide</li>
+            <li><i class="fas fa-graduation-cap"></i> Free for Students &amp; Researchers</li>
+            <li><i class="fab fa-github"></i> Open Source Contributions Welcome</li>
+          </ul>
+        </div>
+
+        <div class="contact-form">
+          <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; margin-bottom:1.5rem; color:var(--accent-cyan);">Send a Message</h3>
+          <div id="formFields">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" id="contactName" placeholder="Jane Smith"/>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="contactEmail" placeholder="jane@example.com"/>
+            </div>
+            <div class="form-group">
+              <label>Topic</label>
+              <select id="contactTopic">
+                <option value="">Select a topic...</option>
+                <option>General Inquiry</option>
+                <option>Report a Vulnerability</option>
+                <option>Content Feedback</option>
+                <option>Partnership</option>
+                <option>Educational Use</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea id="contactMessage" placeholder="Describe your question or feedback..."></textarea>
+            </div>
+            <button class="btn-primary" onclick="submitForm()" style="width:100%; justify-content:center;">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <i class="fas fa-circle-check"></i>
+            Message sent successfully!<br>
+            <span style="font-size:0.9rem; color:var(--text-muted); font-family:var(--font-mono);">We'll respond within 48 hours.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-logo">NET<span>GUARD</span></div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#threats">Threats</a>
+      <a href="#detection">Detection</a>
+      <a href="#tools">Tools</a>
+      <a href="#prevention">Prevention</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+    <p>© 2025 NetGuard · Educational Resource on Network Threat Identification · All rights reserved</p>
+    <p style="margin-top:0.5rem; color:rgba(74,106,133,0.6);">Built for educational purposes only. Content does not constitute professional security advice.</p>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ===== JAVASCRIPT ===== -->
+
+  <script src="script.js"></script>
+</body>
+</html>
